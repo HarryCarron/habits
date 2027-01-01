@@ -12,7 +12,7 @@ is built from it.
 ## You need
 
 - A Google account
-- Node 22 or later
+- Node 22 or later, unless you [set up without it](#set-up-without-node)
 
 ## Where the rc file lives
 
