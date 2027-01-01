@@ -73,6 +73,12 @@ on.
 The sheet's formulas use commas, so leave the sheet's locale as one that does,
 such as the United Kingdom or the United States.
 
+### Running `setup`
+
+In the script editor, open `Code.gs`, pick `setup` in the menu beside **Debug**
+(it may show `doPost`) and press **Run**. The editor shows little; the new tabs
+appear in the sheet.
+
 ## Log from a laptop
 
 ```bash
