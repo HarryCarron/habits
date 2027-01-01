@@ -1,4 +1,4 @@
-# sheet-habits
+# Habits
 
 Track habits in a Google Sheet you own. Log with one tap on your phone or one
 command on your laptop. You describe your habits in [`.habitrc`](.habitrc), and
@@ -62,7 +62,7 @@ Add to `~/.zshrc` or `~/.bashrc`:
 
 ```bash
 export HABIT_URL='your web app URL'
-source /path/to/sheet-habits/habits.sh
+source /path/to/habits/habits.sh
 ```
 
 ```bash
