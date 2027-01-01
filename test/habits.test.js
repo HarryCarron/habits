@@ -4,10 +4,10 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { parse } = require('../sync.js');
+const { parse } = require('../lib/config.js');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-const habits = parse(read('.habitrc'));
+const habits = parse(read('habitrc.example'));
 
 // Runs the script against stand-ins for the Google services, in UTC.
 function load() {

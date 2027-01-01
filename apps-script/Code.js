@@ -1,4 +1,4 @@
-// HABITS comes from Habits.js, which sync.js makes from .habitrc.
+// HABITS comes from Habits.js, which the habits command makes from .habitrc.
 
 /** Logs one entry. Fields: habit, and optionally value and date (yyyy-mm-dd). */
 function doPost(e) {

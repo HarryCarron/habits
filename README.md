@@ -1,8 +1,8 @@
 # Habits
 
 Track habits in a Google Sheet you own. Log with one tap on your phone or one
-command on your laptop. You describe your habits in [`.habitrc`](.habitrc), and
-the sheet is built from it.
+command on your laptop. You describe your habits in a small file, and the sheet
+is built from it.
 
 - One tab per habit: a timestamp and a value
 - A `Daily` tab with every habit side by side
@@ -13,34 +13,49 @@ the sheet is built from it.
 
 - A Google account
 - Node 22 or later
-- The [Apps Script API](https://script.google.com/home/usersettings) switched on
+
+## Where the rc file lives
+
+Your habits are described in **`~/.habitrc`**. `habits init` creates it from
+[`habitrc.example`](habitrc.example) if you don't have one. The comments at the
+top explain every setting. To keep it somewhere else, such as in your dotfiles,
+set `HABITRC` to its full path.
+
+The other files `habits` keeps for you are in `~/.config/habits/`, including your
+web app URL. Don't share or commit that folder.
 
 ## Set up
 
-Edit `.habitrc`. The comments at the top explain every setting. Then:
-
 ```bash
-npm install -g @google/clasp
-clasp login
-clasp create-script --type sheets --title "Habits" --rootDir apps-script
-git checkout apps-script/appsscript.json   # restore the web app settings
-node sync.js --push
-clasp open-script
+git clone <this repo> && cd habits
+npm link        # adds the habits command
+habits init
 ```
 
-> clasp's built-in login is due to be disabled on 1 March 2027. After that, make
-> your own Desktop OAuth client and run `clasp login --creds <file>`.
+`init` walks you through it. Google needs you in the browser three times: to
+switch on the Apps Script API, to sign in, and to run `setup` once and approve
+access. If it stops part of the way, run it again.
 
-1. In the script editor, choose `setup` and press **Run**. Approve the access it
-   asks for.
-2. Run `clasp create-deployment --description "Habits"`.
-3. Your web app URL is `https://script.google.com/macros/s/<deployment ID>/exec`.
-4. In the sheet, check the time zone under **File > Settings**.
+It uses Google's [`clasp`](https://github.com/google/clasp), fetched when first
+needed. clasp's built-in login is due to be disabled on 1 March 2027. After that,
+make your own Desktop OAuth client and run
+`npx @google/clasp@3 login --creds <file>` before `habits init`.
 
-**Keep the URL private.** Anyone who has it can add entries.
+**Keep your web app URL private.** Anyone who has it can add entries.
 
 The sheet's formulas use commas, so leave the sheet's locale as one that does,
 such as the United Kingdom or the United States.
+
+## Log from a laptop
+
+```bash
+habits log snus                          # the default value
+habits log snus 4
+habits log screen-time 190 2026-12-31    # fill in a past day
+```
+
+On a second laptop, install the command and run `habits connect <url>` instead of
+`init`.
 
 ## Log from an iPhone
 
@@ -56,33 +71,17 @@ its answer as `value`.
 Add shortcuts to your Home Screen, or set one under
 **Settings > Accessibility > Touch > Back Tap**.
 
-## Log from a laptop (Linux or macOS)
-
-Add to `~/.zshrc` or `~/.bashrc`:
-
-```bash
-export HABIT_URL='your web app URL'
-source /path/to/habits/habits.sh
-```
-
-```bash
-habit snus                          # the default value
-habit snus 4
-habit screen-time 190 2026-12-31    # fill in a past day
-```
-
 ## Change your habits
 
-1. Edit `.habitrc`.
-2. `node sync.js --push`
-3. Run `setup` again in the script editor.
-4. `clasp update-deployment <deployment ID>`, which keeps the same URL.
+1. Edit `~/.habitrc`.
+2. `habits push`
+3. Run `setup` in the editor that opens.
 
-Logged rows are never rewritten. To fix a mistake, edit or delete the row in the
-habit's tab.
+Run `push` from the computer you ran `init` on. Logged rows are never rewritten.
+To fix a mistake, edit or delete the row in the habit's tab.
 
 ## Tests
 
 ```bash
-node --test
+npm test
 ```

@@ -1,9 +1,1 @@
-# Identifies your own Google project.
-.clasp.json
-# Google login tokens and OAuth client secrets.
-.clasprc.json
-client_secret*.json
-# Made from .habitrc by sync.js.
-apps-script/Habits.js
-# Your web app URL.
-.env
+node_modules/

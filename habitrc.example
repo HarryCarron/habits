@@ -1,5 +1,8 @@
 # The habit contract
 #
+# This file lives at ~/.habitrc, or wherever HABITRC points. After changing it,
+# run: habits push
+#
 # Each [section] is one habit. The section name is its ID, used when logging,
 # so keep it short: lowercase letters, numbers and hyphens. Renaming it
 # separates it from what you have already logged.

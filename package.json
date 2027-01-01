@@ -1,0 +1,10 @@
+{
+  "name": "habits",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Track habits in a Google Sheet you own",
+  "license": "MIT",
+  "bin": { "habits": "bin/habits.js" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
