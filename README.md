@@ -85,6 +85,7 @@ appear in the sheet.
 habits log snus                          # the default value
 habits log snus 4
 habits log screen-time 190 2026-12-31    # fill in a past day
+habits open                              # open the sheet
 ```
 
 On a second laptop, install the command and run `habits connect <url>` instead of

@@ -71,3 +71,16 @@ test('log follows the redirect Google sends, and reports refusals', async (t) =>
   assert.deepStrictEqual(context.said, ['Logged.']);
   await assert.rejects(commands.log(context, 'nope'), /unknown habit/);
 });
+
+test('open finds the sheet made by init', async () => {
+  const context = fake();
+  const opened = [];
+  context.browse = (url) => opened.push(url);
+  await assert.rejects(commands.open(context), /habits init/);
+
+  const script = path.join(context.env.HOME, '.config', 'habits', 'script');
+  fs.mkdirSync(script, { recursive: true });
+  fs.writeFileSync(path.join(script, '.clasp.json'), '{"parentId":"SHEET_1"}');
+  await commands.open(context);
+  assert.deepStrictEqual(opened, ['https://docs.google.com/spreadsheets/d/SHEET_1/edit']);
+});

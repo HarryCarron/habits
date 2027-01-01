@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawn } = require('node:child_process');
 const readline = require('node:readline/promises');
 const commands = require('../lib/commands.js');
 
@@ -8,6 +8,7 @@ const USAGE = `usage:
   habits init                              set up a new sheet
   habits push                              send a changed ~/.habitrc
   habits log <id> [value] [yyyy-mm-dd]     log an entry
+  habits open                              open the sheet in your browser
   habits connect <url>                     use an existing sheet from this computer`;
 
 // Runs Google's clasp tool, fetching it on first use.
@@ -18,6 +19,12 @@ function run(args, at, { capture = false } = {}) {
     encoding: 'utf8',
   });
   return output || '';
+}
+
+// If no browser opens, the address has already been printed.
+function browse(url) {
+  const opener = process.platform === 'darwin' ? 'open' : 'xdg-open';
+  spawn(opener, [url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 }
 
 async function ask(question) {
@@ -37,7 +44,7 @@ async function main() {
     return;
   }
   if (Number(process.versions.node.split('.')[0]) < 22) throw new Error('Node 22 or later is needed.');
-  await commands[name]({ env: process.env, run, ask, say: console.log, fetch }, ...args);
+  await commands[name]({ env: process.env, run, ask, say: console.log, fetch, browse }, ...args);
 }
 
 main().catch((error) => {
