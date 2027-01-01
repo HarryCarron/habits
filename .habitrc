@@ -1,0 +1,52 @@
+# The habit contract
+#
+# Each [section] is one habit. The section name is its ID, used when logging,
+# so keep it short: lowercase letters, numbers and hyphens. Renaming it
+# separates it from what you have already logged.
+#
+# Key         Required  Meaning
+# name        yes       Label shown on the dashboard
+# unit        yes       What a value measures, such as mg or minutes
+# goal        yes       less | more
+# combine     yes       How one day's entries become the day's figure:
+#                         sum   add them up
+#                         last  the latest entry wins, so re-entering corrects it
+# empty_days  yes       What a day with no entry means:
+#                         zero     nothing happened
+#                         unknown  not recorded, so left out of averages
+# default     no        Value used when none is given. Without it, one is required
+# target      no        Daily figure to stay under (less) or reach (more)
+#
+# A log entry is: timestamp and value, in the tab named after the habit ID.
+# The timestamp is the time of logging unless you give one, to fill in a past day.
+# Values are numbers, zero or more.
+#
+# This file is the source of truth. The sheet's schema is built from it:
+#
+# Tab        Contents
+# <habit ID> One tab per habit: Timestamp, Value. One row per entry
+# Daily      Date, then one column per habit in the order listed here
+# Dashboard  Tick the habits to show. One habit is charted in its own unit,
+#            with its target (and time of day, for sum habits). Several are
+#            charted together, each as a percentage of its first week, so
+#            different units compare
+#
+# Change habits here, not in the sheet. Removing a habit hides it from Daily and
+# Dashboard but keeps its tab. Logging an unlisted ID is refused.
+# The IDs "daily" and "dashboard" are reserved.
+
+[snus]
+name = Snus
+unit = mg
+goal = less
+combine = sum
+empty_days = zero
+default = 6
+# target: leave unset until you have a week's baseline
+
+[screen-time]
+name = Screen time
+unit = minutes
+goal = less
+combine = last
+empty_days = unknown

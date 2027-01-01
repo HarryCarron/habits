@@ -1,8 +1,13 @@
-# Snus tracker
+# sheet-habits
 
-Log each nicotine pouch with one tap or one command, into a Google Sheet you own.
-Each pouch is one row: a timestamp and a strength in mg. The sheet charts pouches
-per day, mg per day and time of day.
+Track habits in a Google Sheet you own. Log with one tap on your phone or one
+command on your laptop. You describe your habits in [`.habitrc`](.habitrc), and
+the sheet is built from it.
+
+- One tab per habit: a timestamp and a value
+- A `Daily` tab with every habit side by side
+- A `Dashboard`: tick one habit for its own chart, or several to compare them as
+  a percentage of each one's first week
 
 ## You need
 
@@ -12,43 +17,43 @@ per day, mg per day and time of day.
 
 ## Set up
 
+Edit `.habitrc`. The comments at the top explain every setting. Then:
+
 ```bash
-git clone <this repo> && cd snus-tracker
 npm install -g @google/clasp
 clasp login
-clasp create-script --type sheets --title "Snus tracker" --rootDir apps-script
+clasp create-script --type sheets --title "Habits" --rootDir apps-script
 git checkout apps-script/appsscript.json   # restore the web app settings
-clasp push -f
+node sync.js --push
 clasp open-script
 ```
 
 > clasp's built-in login is due to be disabled on 1 March 2027. After that, make
 > your own Desktop OAuth client and run `clasp login --creds <file>`.
 
-Then:
-
 1. In the script editor, choose `setup` and press **Run**. Approve the access it
-   asks for. This builds the tabs and charts.
-2. Run `clasp create-deployment --description "Snus tracker"`.
+   asks for.
+2. Run `clasp create-deployment --description "Habits"`.
 3. Your web app URL is `https://script.google.com/macros/s/<deployment ID>/exec`.
 4. In the sheet, check the time zone under **File > Settings**.
 
 **Keep the URL private.** Anyone who has it can add entries.
 
-### Without clasp
-
-Create a Google Sheet, open **Extensions > Apps Script**, paste in
-`apps-script/Code.js`, run `setup`, then **Deploy > New deployment > Web app**
-with "Execute as: Me" and "Who has access: Anyone".
+The sheet's formulas use commas, so leave the sheet's locale as one that does,
+such as the United Kingdom or the United States.
 
 ## Log from an iPhone
 
-In the Shortcuts app, make a shortcut with two actions:
+Make one shortcut per habit in the Shortcuts app:
 
-1. **Get Contents of URL**: your URL, method **POST**, form field `strength`.
+1. **Get Contents of URL**: your URL, method **POST**, form field `habit` with the
+   habit's ID. Add a `value` field unless you want the default.
 2. **Show Notification**: the result of step 1.
 
-Add it to your Home Screen, or set it under
+To be asked for the value each time, put **Ask for Input** (number) first and use
+its answer as `value`.
+
+Add shortcuts to your Home Screen, or set one under
 **Settings > Accessibility > Touch > Back Tap**.
 
 ## Log from a laptop (Linux or macOS)
@@ -56,16 +61,28 @@ Add it to your Home Screen, or set it under
 Add to `~/.zshrc` or `~/.bashrc`:
 
 ```bash
-export SNUS_URL='your web app URL'
-source /path/to/snus-tracker/snus.sh
+export HABIT_URL='your web app URL'
+source /path/to/sheet-habits/habits.sh
 ```
 
-Then run `snus`, or `snus 4` for a 4 mg pouch.
+```bash
+habit snus                          # the default value
+habit snus 4
+habit screen-time 190 2026-12-31    # fill in a past day
+```
 
-## Changing things
+## Change your habits
 
-Your usual strength is `DEFAULT_STRENGTH_MG` in `apps-script/Code.js`. After
-editing, run `clasp push`, then `clasp update-deployment <deployment ID>` so the
-URL stays the same.
+1. Edit `.habitrc`.
+2. `node sync.js --push`
+3. Run `setup` again in the script editor.
+4. `clasp update-deployment <deployment ID>`, which keeps the same URL.
 
-To fix a mistake, edit or delete the row in the `Log` tab.
+Logged rows are never rewritten. To fix a mistake, edit or delete the row in the
+habit's tab.
+
+## Tests
+
+```bash
+node --test
+```
