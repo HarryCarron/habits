@@ -79,6 +79,27 @@ In the script editor, open `Code.gs`, pick `setup` in the menu beside **Debug**
 (it may show `doPost`) and press **Run**. The editor shows little; the new tabs
 appear in the sheet.
 
+## Use a binary
+
+A binary has Node and clasp inside, so there is nothing else to install. Build
+them on a computer that does have Node:
+
+```bash
+npm run build              # Linux, macOS and Windows, into dist/
+npm run build linux-x64    # just one
+```
+
+Give someone the file for their computer. On Linux or macOS they make it
+runnable, then use it as `habits`:
+
+```bash
+chmod +x habits-linux-x64
+./habits-linux-x64 init
+```
+
+On Windows they run `habits-windows-x64.exe init` in a terminal. The binaries
+aren't signed, so macOS and Windows will warn before running them.
+
 ## Set up without Node
 
 If you only plan to log from your phone, you can paste the script in by hand. You

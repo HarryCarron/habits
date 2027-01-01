@@ -11,9 +11,13 @@ const USAGE = `usage:
   habits open                              open the sheet in your browser
   habits connect <url>                     use an existing sheet from this computer`;
 
-// Runs Google's clasp tool, fetching it on first use.
+// Runs Google's clasp tool. A binary has it inside and runs itself again;
+// a clone fetches it with npx on first use.
 function run(args, at, { capture = false } = {}) {
-  const output = execFileSync('npx', ['--yes', '@google/clasp@3', ...args], {
+  const [command, first] = globalThis.HABITS_CLASP
+    ? [process.execPath, ['__clasp']]
+    : ['npx', ['--yes', '@google/clasp@3']];
+  const output = execFileSync(command, [...first, ...args], {
     cwd: require('node:fs').existsSync(at.script) ? at.script : process.cwd(),
     stdio: ['inherit', capture ? 'pipe' : 'inherit', 'inherit'],
     encoding: 'utf8',
@@ -23,8 +27,11 @@ function run(args, at, { capture = false } = {}) {
 
 // If no browser opens, the address has already been printed.
 function browse(url) {
-  const opener = process.platform === 'darwin' ? 'open' : 'xdg-open';
-  spawn(opener, [url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
+  const [opener, args] =
+    process.platform === 'win32'
+      ? ['cmd', ['/c', 'start', '', url]]
+      : [process.platform === 'darwin' ? 'open' : 'xdg-open', [url]];
+  spawn(opener, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 }
 
 async function ask(question) {
@@ -38,6 +45,11 @@ async function ask(question) {
 
 async function main() {
   const [name, ...args] = process.argv.slice(2);
+  if (name === '__clasp' && globalThis.HABITS_CLASP) {
+    process.argv.splice(2, 1);
+    await globalThis.HABITS_CLASP();
+    return;
+  }
   if (!Object.hasOwn(commands, name || '')) {
     console.log(USAGE);
     process.exitCode = name ? 1 : 0;
