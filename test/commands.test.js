@@ -28,7 +28,7 @@ test('init sets everything up, and can be run again', async () => {
   ]);
   const config = path.join(context.env.HOME, '.config', 'habits');
   assert.ok(fs.existsSync(path.join(context.env.HOME, '.habitrc')));
-  assert.match(fs.readFileSync(path.join(config, 'script', 'Habits.js'), 'utf8'), /screen-time/);
+  assert.match(fs.readFileSync(path.join(config, 'script', 'Habits.js'), 'utf8'), /screen-time[\s\S]*const TIME_ZONE = "/);
   assert.match(fs.readFileSync(path.join(config, 'state.json'), 'utf8'), /AKfycbTEST_123\/exec/);
 
   fs.writeFileSync(path.join(context.env.HOME, '.clasprc.json'), '{}');

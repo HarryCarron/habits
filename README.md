@@ -67,6 +67,9 @@ make your own Desktop OAuth client and run
 
 **Keep your web app URL private.** Anyone who has it can add entries.
 
+`setup` puts the sheet on the time zone of the computer you ran `init` or `push`
+on.
+
 The sheet's formulas use commas, so leave the sheet's locale as one that does,
 such as the United Kingdom or the United States.
 

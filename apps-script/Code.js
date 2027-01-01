@@ -27,6 +27,8 @@ function doPost(e) {
 
   const tab = getHabitTab_(book, habit);
   tab.appendRow([when, value]);
+  // Without this, reading the tab back can miss the row just added.
+  SpreadsheetApp.flush();
 
   const values = tab
     .getDataRange()
@@ -46,6 +48,8 @@ function doPost(e) {
 /** Builds the tabs from HABITS. Safe to run again: it never changes logged rows. */
 function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
+  // New sheets can start on US time. TIME_ZONE is the computer's, from Habits.js.
+  if (typeof TIME_ZONE === 'string') book.setSpreadsheetTimeZone(TIME_ZONE);
   HABITS.forEach((habit) => getHabitTab_(book, habit));
   buildDaily_(book);
   buildDashboard_(book);

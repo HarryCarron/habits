@@ -24,6 +24,7 @@ function load() {
   };
   const context = {
     SpreadsheetApp: {
+      flush() {},
       getActiveSpreadsheet: () => ({
         getSpreadsheetTimeZone: () => 'UTC',
         getSheetByName: (name) => tabs[name],
