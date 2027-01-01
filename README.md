@@ -79,6 +79,49 @@ In the script editor, open `Code.gs`, pick `setup` in the menu beside **Debug**
 (it may show `doPost`) and press **Run**. The editor shows little; the new tabs
 appear in the sheet.
 
+## Set up without Node
+
+If you only plan to log from your phone, you can paste the script in by hand. You
+need a computer once for this, but nothing to install.
+
+1. Create a Google Sheet, then open **Extensions > Apps Script**.
+2. Replace everything in `Code.gs` with the contents of
+   [`apps-script/Code.js`](apps-script/Code.js). Add this as the first line, so
+   the script only asks for access to this sheet:
+
+   ```javascript
+   /** @OnlyCurrentDoc */
+   ```
+
+3. Click **+ > Script**, name it `Habits` and replace its contents with your
+   habits:
+
+   ```javascript
+   const HABITS = [
+     {
+       id: 'snus', name: 'Snus', unit: 'mg', goal: 'less',
+       combine: 'sum', empty_days: 'zero', default: 9, target: 0,
+     },
+   ];
+   ```
+
+4. Save, open `Code.gs`, pick `setup` in the menu beside **Debug**, press **Run**
+   and approve access.
+5. Choose **Deploy > New deployment**, pick **Web app**, set "Execute as" to
+   **Me** and "Who has access" to **Anyone**, then **Deploy**.
+6. Copy the web app URL and [make the iPhone shortcut](#make-the-shortcut).
+7. In the sheet, check the time zone under **File > Settings**.
+
+**Keep the URL private.** Anyone who has it can add entries.
+
+The settings mean the same as in [`habitrc.example`](habitrc.example), but
+nothing checks them for mistakes here. Give each habit its own `id`, using only
+a-z, 0-9 and hyphens, and don't use `daily` or `dashboard`.
+
+To change your habits, edit `Habits.gs` and run `setup` again. Then choose
+**Deploy > Manage deployments**, edit your deployment, set the version to **New
+version** and deploy. The URL stays the same.
+
 ## Log from a laptop
 
 ```bash
