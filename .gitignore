@@ -1,0 +1,7 @@
+# Identifies your own Google project.
+.clasp.json
+# Google login tokens and OAuth client secrets.
+.clasprc.json
+client_secret*.json
+# Your web app URL.
+.env
