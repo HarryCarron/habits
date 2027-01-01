@@ -27,7 +27,7 @@ web app URL. Don't share or commit that folder.
 ## Set up
 
 ```bash
-git clone <this repo> && cd habits
+git clone https://github.com/HarryCarron/habits.git && cd habits
 npm link        # adds the habits command
 habits init
 ```
