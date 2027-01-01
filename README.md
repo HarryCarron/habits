@@ -93,17 +93,52 @@ On a second laptop, install the command and run `habits connect <url>` instead o
 
 ## Log from an iPhone
 
-Make one shortcut per habit in the Shortcuts app:
+Make one shortcut per habit. You need your web app URL, which `habits init`
+printed. To see it again:
 
-1. **Get Contents of URL**: your URL, method **POST**, form field `habit` with the
-   habit's ID. Add a `value` field unless you want the default.
-2. **Show Notification**: the result of step 1.
+```bash
+node -p 'require(process.env.HOME + "/.config/habits/state.json").url'
+```
 
-To be asked for the value each time, put **Ask for Input** (number) first and use
-its answer as `value`.
+Send it to your phone somewhere private. It ends in `/exec`, and you need all of
+it.
 
-Add shortcuts to your Home Screen, or set one under
-**Settings > Accessibility > Touch > Back Tap**.
+### Make the shortcut
+
+1. Open **Shortcuts** and tap **+**.
+2. Tap **Add Action** and choose **Get Contents of URL**.
+3. Tap **URL** and paste your web app URL.
+4. Tap the arrow on the action to show more options.
+5. Set **Method** to **POST** and **Request Body** to **Form**.
+6. Tap **Add new field > Text**. Enter `habit` as the key and your habit's ID,
+   such as `snus`, as the text. Both are lowercase, so check your iPhone hasn't
+   capitalised them.
+7. Add a second action, **Show Notification**. It should show
+   **Contents of URL**.
+8. Tap the name at the top, choose **Rename** and name it after the habit.
+9. Tap the play button to test it, and allow the connection to
+   `script.google.com` if asked. You should see a reply starting "Logged".
+
+The test adds a real entry, so delete that row from the habit's tab.
+
+To log something other than the default, add a second field with the key `value`.
+To be asked each time, put **Ask for Input** (number) before step 2 and use its
+answer as the `value`.
+
+### Add it to the Home Screen
+
+Tap the shortcut's name, then **Add to Home Screen > Add**.
+
+### Run it by tapping the back of the phone
+
+Back Tap needs an iPhone 8 or later.
+
+1. Open **Settings > Accessibility > Touch > Back Tap**.
+2. Tap **Double Tap**.
+3. Scroll to **Shortcuts** and choose your shortcut.
+
+Tap twice on the back of the phone. The notification confirms the entry. If it
+fires by accident, set **Double Tap** to **None** and use **Triple Tap** instead.
 
 ## Change your habits
 
