@@ -21,6 +21,30 @@ Your habits are described in **`~/.habitrc`**. `habits init` creates it from
 top explain every setting. To keep it somewhere else, such as in your dotfiles,
 set `HABITRC` to its full path.
 
+For example (comments need their own line):
+
+```ini
+[snus]
+name = Snus
+unit = mg
+goal = less
+# each entry adds to the day
+combine = sum
+# a blank day means none
+empty_days = zero
+default = 6
+
+[screen-time]
+name = Screen time
+unit = minutes
+goal = less
+# re-entering corrects the day
+combine = last
+# a blank day means not recorded
+empty_days = unknown
+target = 180
+```
+
 The other files `habits` keeps for you are in `~/.config/habits/`, including your
 web app URL. Don't share or commit that folder.
 
